@@ -1,0 +1,9 @@
+{
+	"appId": "com.benmales.player",
+	"appName": "Benmales",
+	"webDir": "www",
+	"backgroundColor": "#ECE3CF",
+	"android": {
+		"backgroundColor": "#ECE3CF"
+	}
+}
