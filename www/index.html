@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ECE3CF">
+<title>Benmales</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="device">
+
+  <header class="top">
+    <div>
+      <div class="brand">BENMALES</div>
+      <div class="model">BM-13 · POCKET PLAYER</div>
+    </div>
+    <svg class="grille" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">
+      <g fill="#2A2A26">
+        <circle cx="4" cy="4" r="2"/><circle cx="14" cy="4" r="2"/><circle cx="24" cy="4" r="2"/><circle cx="34" cy="4" r="2"/><circle cx="44" cy="4" r="2"/><circle cx="54" cy="4" r="2"/>
+        <circle cx="9" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="29" cy="12" r="2"/><circle cx="39" cy="12" r="2"/><circle cx="49" cy="12" r="2"/><circle cx="59" cy="12" r="2"/>
+        <circle cx="4" cy="20" r="2"/><circle cx="14" cy="20" r="2"/><circle cx="24" cy="20" r="2"/><circle cx="34" cy="20" r="2"/><circle cx="44" cy="20" r="2"/><circle cx="54" cy="20" r="2"/>
+      </g>
+    </svg>
+  </header>
+
+  <section class="bezel">
+    <div class="lcd">
+      <div class="lcd-row">
+        <span id="status">■ TRK 01/13</span>
+        <span id="time">00:00 / 00:00</span>
+      </div>
+      <div class="lcd-title" id="title">INDAH DAN SEIMBANG</div>
+      <canvas id="scene" width="96" height="54" role="img" aria-label="Tiga pemain berambut gimbal di pantai, ombak bergerak mengikuti lagu"></canvas>
+      <div class="progress"><div id="progress"></div></div>
+    </div>
+  </section>
+
+  <section class="keys">
+    <div class="keycol">
+      <button class="key" id="prev" aria-label="Lagu sebelumnya">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 8 12l10 7z" fill="#2A2A26" stroke="#2A2A26" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
+      <span>PREV</span>
+    </div>
+    <div class="keycol">
+      <button class="key key-play" id="play" aria-label="Putar">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19z" fill="#fff"/></svg>
+      </button>
+      <span>PLAY</span>
+    </div>
+    <div class="keycol">
+      <button class="key key-stop" id="stop" aria-label="Berhenti">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" fill="#fff"/></svg>
+      </button>
+      <span>STOP</span>
+    </div>
+    <div class="keycol">
+      <button class="key" id="next" aria-label="Lagu berikutnya">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z" fill="#2A2A26" stroke="#2A2A26" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
+      <span>NEXT</span>
+    </div>
+  </section>
+
+  <section class="volume">
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7"><div class="knob-mark"></div></div>
+    <div class="vol-mid">
+      <span class="label" id="volText">VOLUME 07</span>
+      <div class="segs" id="segs"></div>
+    </div>
+    <button class="key small" id="volDown" aria-label="Kecilkan volume">−</button>
+    <button class="key small" id="volUp" aria-label="Besarkan volume">+</button>
+  </section>
+
+  <section class="list-wrap">
+    <div class="list-head"><span>DAFTAR LAGU</span><span>13 LAGU</span></div>
+    <div class="list" id="list"></div>
+  </section>
+
+</main>
+<audio id="audio" preload="auto"></audio>
+<script src="sprites.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

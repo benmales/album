@@ -1,0 +1,118 @@
+:root {
+  --sand: #ECE3CF;
+  --key: #F7F3EA;
+  --key-shadow: #CDBF9F;
+  --ink: #2A2A26;
+  --muted: #6B6456;
+  --sunset: #E8572A;
+  --sea: #1F7F86;
+  --lcd: #C8D2B2;
+  --lcd-ink: #26301F;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: 'Space Mono', ui-monospace, monospace;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.device {
+  max-width: 440px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: 3px; line-height: 1; }
+.model { font-size: 10px; letter-spacing: 1.5px; color: var(--muted); margin-top: 4px; }
+
+.bezel { background: var(--ink); border-radius: 22px; padding: 10px; flex-shrink: 0; }
+.lcd {
+  background: var(--lcd);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--lcd-ink);
+  font-family: 'VT323', ui-monospace, monospace;
+}
+.lcd-row { display: flex; justify-content: space-between; font-size: 18px; line-height: 1; }
+.lcd-title { font-size: 26px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#scene { width: 100%; aspect-ratio: 96 / 54; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.progress { height: 6px; background: rgba(38, 48, 31, .12); }
+#progress { height: 100%; width: 0; background: var(--lcd-ink); }
+
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex-shrink: 0; }
+.keycol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.keycol span, .label, .list-head { font-size: 10px; letter-spacing: 1.5px; color: var(--muted); }
+
+.key {
+  width: 100%;
+  height: 60px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--key);
+  box-shadow: 0 3px 0 var(--key-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform .05s;
+}
+.key:active, .key.down { transform: translateY(2px); box-shadow: 0 1px 0 var(--key-shadow); }
+.key-play { background: var(--sunset); }
+.key-stop { background: var(--sea); }
+.key.small { width: 44px; height: 44px; border-radius: 12px; font: 700 20px 'Space Mono', monospace; flex-shrink: 0; }
+
+.volume { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.knob {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 3px 0 var(--key-shadow);
+  flex-shrink: 0;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.knob-mark { width: 4px; height: 16px; border-radius: 2px; background: var(--sunset); margin: 5px auto 0; }
+.vol-mid { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.segs { display: flex; gap: 3px; height: 16px; }
+.segs div { flex: 1; border-radius: 2px; background: #D8CCB0; }
+.segs div.on { background: var(--ink); }
+
+.list-wrap { flex: 1; min-height: 150px; display: flex; flex-direction: column; gap: 8px; }
+.list-head { display: flex; justify-content: space-between; }
+.list { flex: 1; min-height: 0; overflow-y: auto; background: var(--key); border-radius: 16px; padding: 4px; }
+.row {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 13px 'Space Mono', monospace;
+  text-align: left;
+  cursor: pointer;
+}
+.row .num { font-weight: 700; color: var(--muted); }
+.row .ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .dur { font-size: 12px; opacity: .75; }
+.row.active { background: var(--ink); color: var(--sand); }
+.row.active .num { color: #F0864F; }
